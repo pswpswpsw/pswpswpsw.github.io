@@ -7,7 +7,7 @@ trigger: always_on
 Generated from conversation analysis on: 2026-01-21
 
 ## 1. Project Identity
-- **Subject**: Academic Personal Website of **Prof. Shaowu Pan** (Rensselaer Polytechnic Institute, CSML Lab).
+- **Subject**: Academic Personal Website of **Prof. Shaowu Pan** (Rensselaer Polytechnic Institute, Autonomous Computational Science & Engineering Lab).
 - **Type**: Static Portfolio Website.
 
 ## 2. Technology Stack
