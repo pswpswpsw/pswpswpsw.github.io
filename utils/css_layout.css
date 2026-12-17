@@ -78,7 +78,7 @@ body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 17.5px;
+  font-size: 19px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -107,7 +107,8 @@ select:focus-visible,
   outline-offset: 2px;
 }
 
-a:focus:not(:focus-visible) {
+a:focus:not(:focus-visible),
+:target:not(input):not(textarea):not(select):not(button):focus-visible {
   outline: none;
 }
 
@@ -143,7 +144,7 @@ div.content div.float-right {
   position: fixed;
   top: 0;
   left: 0;
-  width: 256px;
+  width: 268px;
   height: 100vh;
   overflow-y: auto;
   background-color: var(--bg-sidebar);
@@ -184,7 +185,7 @@ div.content div.float-right {
 
 #sidebar div.info > .name {
   font-family: var(--font-sans);
-  font-size: 21.5px;
+  font-size: 23px;
   font-weight: 600;
   line-height: 1.24;
   letter-spacing: -0.01em;
@@ -194,14 +195,14 @@ div.content div.float-right {
 
 #sidebar div.info > .name_chinese {
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
   color: var(--text-sidebar-primary);
 }
 
 #sidebar div.info > .email {
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 400;
   line-height: 1.45;
   letter-spacing: 0;
@@ -211,7 +212,7 @@ div.content div.float-right {
 
 #sidebar div.info > .secondary {
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 400;
   line-height: 1.45;
   letter-spacing: 0;
@@ -221,7 +222,7 @@ div.content div.float-right {
 
 #sidebar div.info .social-links {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 13.8px;
   font-weight: 400;
   line-height: 1.5;
   margin-top: 7px;
@@ -241,7 +242,7 @@ div.content div.float-right {
 #sidebar div.info .social-links .highlight-link {
   color: var(--accent-sidebar);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 #sidebar div.info .social-links .highlight-link:hover,
@@ -276,7 +277,7 @@ div.content div.float-right {
 #navigation > a.nav_item {
   display: block;
   font-family: var(--font-sans);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 400;
   line-height: 1.35;
   letter-spacing: 0;
@@ -325,7 +326,7 @@ div.content div.float-right {
 
 #main {
   position: relative;
-  margin-left: 256px;
+  margin-left: 268px;
   min-height: 100vh;
   min-width: 0;
   background-color: var(--bg-page);
@@ -344,9 +345,10 @@ div.content div.float-right {
 #main div.title {
   padding: 0 0 9px 0;
   margin: 28px 50px 0 50px;
+  scroll-margin-top: 28px;
   border-bottom: 1px solid var(--border-rule);
   font-family: var(--font-display);
-  font-size: 1.88rem;
+  font-size: 2.05rem;
   font-weight: 600;
   line-height: 1.22;
   letter-spacing: -0.015em;
@@ -356,7 +358,7 @@ div.content div.float-right {
 #main > div.title ~ div.title {
   padding: 0 0 7px 0;
   margin: 22px 50px 0 50px;
-  font-size: 1.38rem;
+  font-size: 1.52rem;
   line-height: 1.28;
   letter-spacing: -0.01em;
 }
@@ -373,7 +375,7 @@ div.content div.float-right {
 #main div.title.title-subsection {
   margin: 24px 50px 0 50px;
   padding: 0 0 7px 0;
-  font-size: 1.38rem;
+  font-size: 1.52rem;
   line-height: 1.28;
   letter-spacing: -0.01em;
 }
@@ -393,9 +395,13 @@ div.content div.float-right {
   padding: 2px;
 }
 
-#main a.title_link {
+#main a.title_link,
+#main a.title_link:focus,
+#main a.title_link:focus-visible {
   color: var(--text-primary);
   text-decoration: none;
+  outline: none;
+  scroll-margin-top: 28px;
 }
 
 #main a.title_link:hover {
@@ -410,7 +416,7 @@ div.content div.float-right {
   line-height: 1.65;
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 17.5px;
+  font-size: 19px;
   color: var(--text-primary);
 }
 
@@ -428,7 +434,7 @@ div.content div.float-right {
 #main .row-fluid div.title {
   margin: 16px 0 8px 0;
   padding: 0 0 7px 0;
-  font-size: 1.38rem !important;
+  font-size: 1.52rem !important;
   line-height: 1.28;
   letter-spacing: -0.01em;
   max-width: none;
@@ -496,7 +502,7 @@ img.hero-turbulence {
 /* Section Headings inside Main Content */
 #main > div.content h1 {
   font-family: var(--font-display);
-  font-size: 1.28rem;
+  font-size: 1.4rem;
   font-weight: 600;
   line-height: 1.32;
   letter-spacing: -0.01em;
@@ -505,12 +511,12 @@ img.hero-turbulence {
 }
 
 #main > div.content h1.alumni-heading {
-  font-size: 1.18rem;
+  font-size: 1.26rem;
 }
 
 #main > div.content h2 {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.46rem;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
@@ -522,7 +528,7 @@ img.hero-turbulence {
 
 #main > div.content h3 {
   font-family: var(--font-sans);
-  font-size: 1.08rem;
+  font-size: 1.15rem;
   font-weight: 600;
   line-height: 1.38;
   letter-spacing: 0;
@@ -597,7 +603,7 @@ img.press {
 .label {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.35;
   padding: 3px 7px;
   border-radius: var(--radius-sm);
@@ -646,7 +652,7 @@ div.publications > ol > li > span.title {
   display: block;
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 1.06rem;
+  font-size: 1.18rem;
   line-height: 1.42;
   letter-spacing: 0;
   color: var(--text-primary);
@@ -657,7 +663,7 @@ div.publications > ol > li > div.info {
   padding-left: 0;
   word-wrap: break-word;
   color: var(--text-secondary);
-  font-size: 0.94rem;
+  font-size: 1.03rem;
   line-height: 1.55;
   margin-bottom: 6px;
 }
@@ -670,27 +676,26 @@ div.publications > ol > li > div.info.italic {
 }
 
 div.publications > ol > li > div.stuff {
-  font-size: 0.94rem;
+  font-size: 1.03rem;
   margin-top: 6px;
 }
 
 div.publications div.imgblock {
   float: left;
   box-sizing: border-box;
-  width: 220px;
-  height: 176px;
-  max-width: 220px;
-  max-height: 176px;
+  width: 320px;
+  height: 224px;
+  max-width: 320px;
+  max-height: 224px;
   min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 6px;
-  margin-right: 20px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
+  padding: 0;
+  margin-right: 26px;
+  border: none;
+  background: transparent;
   text-align: center;
 }
 
@@ -704,7 +709,7 @@ div.publications div.imgblock > img {
 
 #main .publications .label.label-info,
 #main .publications .label.label-default {
-  font-size: 12.5px;
+  font-size: 13.5px;
   padding: 3px 8px;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -760,7 +765,7 @@ div.github_outside {
 
 .advice-list summary {
   font-family: var(--font-sans);
-  font-size: 1.02rem;
+  font-size: 1.14rem;
   font-weight: 500;
   cursor: pointer;
   display: list-item;
@@ -938,7 +943,7 @@ a.paper-feedback-link {
   #main > div.content,
   #main div.content {
     padding: 12px 20px 0 20px;
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.66;
   }
 
@@ -1012,8 +1017,18 @@ a.paper-feedback-link {
 
   div.publications div.imgblock > img {
     max-width: 100%;
-    max-height: 240px;
+    max-height: 280px;
     height: auto;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1120px) {
+  div.publications div.imgblock {
+    width: 230px;
+    height: 176px;
+    max-width: 230px;
+    max-height: 176px;
+    margin-right: 18px;
   }
 }
 
@@ -1048,7 +1063,7 @@ a.paper-feedback-link {
 
   #main > div.content,
   #main div.content {
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.65;
     padding: 10px 15px 0 15px;
   }
