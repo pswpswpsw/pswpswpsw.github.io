@@ -1,372 +1,924 @@
 @charset "utf-8";
 
-/* Typography uses Spectral from Google Fonts. */
+/*
+ * Scheme III: Rensselaer Monograph (学术纸本与石榴红印记)
+ * SIL OFL 1.1 Typography: Crimson Pro (Display/Headings) + Outfit (Body/UI) + DM Mono (Code)
+ */
 
-    /*
-        utils css
-    */
+:root {
+  /* === Sidebar: Warm Limestone Linen === */
+  --bg-sidebar-top: #E3DFD4;
+  --bg-sidebar: #EAE6DC;
+  --border-sidebar: #CFC9BC;
 
+  /* Portrait Gallery Passe-Partout Mat */
+  --frame-photo-top: #FCFBF8;
+  --frame-photo-bottom: #F5F2EA;
+  --frame-photo-rim: rgba(184, 176, 160, 0.72);
+  --frame-photo-shadow: rgba(42, 38, 30, 0.16);
 
-    body {
-        background-color: #fdfdfd; /* Global Background: Pure White */
-        color: #000000; /* Global Text: Black */
-        font-family: "Spectral", Georgia, "Times New Roman", serif;
-    }
-    body a{
-        text-decoration:none;
-    }
-    h1, h2, h3, h4, h5, h6 {
-        font-weight: 400;
-        letter-spacing: -1px;
-    }
-    div.content ul{
-        list-style: disc outside none;
-        margin-left: 2em;
-        padding-left: 0px;
-    }
-    div.content ol{
-        list-style: none inside none;
-    }
-    div.content li{
-        line-height: 1.7;
-    }
-    div.content div.float-right{
-        float:right;
-    }
+  --text-sidebar-primary: #1E1F1B;
+  --text-sidebar-secondary: #4E4D45;
+  --text-sidebar-muted: #858276;
+  --accent-sidebar: #8C1D24;
 
+  --nav-bg-default: #E5E1D6;
+  --nav-bg-hover: #DDD8CB;
+  --nav-text-hover: #141512;
+  --nav-bg-active: #D6D0C2;
+  --nav-text-active: #141512;
 
-    #sidebar{
-        position: absolute;
-        top: 0;
-        left: 0;
-        overflow: auto;
-        background: #1e4d76; /* Sidebar: Michigan Blue */
-        width:250px;
-        height: 100%;
-    }
-    #sidebar > img.me{
-        max-height:180px;
-        max-width:180px;
-        margin:20px 35px;
-        border-radius: 10%;
-    }
-  #sidebar div.info{
-    color: white;
-    text-align: center;
-  }
-  #sidebar div.info > .name{
-      font-family: "Spectral", Georgia, "Times New Roman", serif;
-      font-size: 18px;
-      font-weight: 400; /* Un-bolded */
-      letter-spacing: 0.5px; /* Slight spacing for readability on dark bg */
-      color: white; /* Standard white on dark blue */
-      /* font-style: italic; Removed italics as requested */
-  }
-  #sidebar div.info > .name_chinese{
-      font-family: "Spectral", Georgia, "Times New Roman", serif;
-      font-size: 18px;
-      font-weight: 700;
-  }
-  #sidebar div.info > .email{
-      font-size: 14px;
-      font-family: "Spectral", Georgia, "Times New Roman", serif;
-      font-weight: 400;
-      letter-spacing: 0; /* Reset spacing for small text */
-  }
+  /* === Main Content: Ivory Vellum & Archival Paper === */
+  --bg-page: #FCFBF8;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #F3F0E8;
+  --border-subtle: #DCD6C8;
+  --border-strong: #8C877B;
+  --border-rule: #E4DFD3;
 
-  /* Secondary info (institution, office) - softer styling */
-  #sidebar div.info > .secondary {
-      font-size: 14px;
-      font-family: "Spectral", Georgia, "Times New Roman", serif;
-      color: white; /* Solid white for better visibility */
-      font-weight: 400;
-      letter-spacing: 0; /* Reset spacing */
-      margin-top: 2px;
-  }
+  --text-primary: #1B1C19;
+  --text-secondary: #535148;
 
-  /* Social links container */
-  #sidebar div.info .social-links {
-      font-size: 13px;
-      font-weight: 400;
-      margin-top: 8px;
-  }
-  #sidebar div.info .social-links a {
-      color: white;
-      text-decoration: none;
-  }
-  #sidebar div.info .social-links a:hover {
-      text-decoration: underline;
-  }
-  #sidebar div.info .social-links .highlight-link {
-      color: white; /* Accent: Michigan Maize */
-      font-weight: 400;
-      font-size: 14px;
-  }
-  #sidebar div.info .social-links .link-divider {
-      color: rgba(255, 255, 255, 0.5);
-      margin: 0 6px;
-  }
+  /* === Links & Keyboard Focus === */
+  --link-default: #1A4964;
+  --link-hover: #0F2F42;
+  --link-visited: #4A3D66;
+  --focus-ring-main: #1A4964;
+  --focus-ring-sidebar: #8C1D24;
 
-  #sidebar div.info > .link{
-    font-size: 14px;
-    font-weight: 400;
+  /* === RPI Heritage Garnet & Semantic Badges === */
+  --accent-rpi: #8C1D24;
+  --badge-success-bg: #2B563D;
+  --badge-info-bg: #264B60;
+  --badge-warning-bg: #F6EAE8;
+  --badge-warning-text: #6E151B;
+  --badge-warning-border: #DFC0BC;
+  --badge-danger-bg: #8C1D24;
+  --badge-default-bg: #535148;
+  --badge-text-inverse: #FFFFFF;
 
-  }
-  #sidebar div.info > .link > a{
-    color: white;
-    text-decoration: underline;
-  }
-  #navigation{
-    padding-top: 10px;
-    margin-top:  10px;
-  }
-  #navigation > a.nav_item{
-    display: block;
-    color: white;
-    cursor: pointer;
-    padding: 12px 30px; /* Increased padding slightly */
-    background: rgba(0, 0, 0, 0.2); /* Subtle dark overlay for inactive */
-    font-family: "Spectral", Georgia, "Times New Roman", serif;
-    font-size: 18px; /* Explicit font size */
-    font-weight: 400; /* slightly bolder for readability */
-    letter-spacing: 0px; /* Slight spacing for readability */
-  }
-  #navigation > a.nav_item:hover{
-    background: #FFCB05; /* Maize on hover */
-    color: #00274C; /* Blue text on Maize bg for contrast */
-  }
-  /* Active state for current page */
-  #navigation > a.nav_item.active,
-  #navigation > a.nav_item:focus {
-    background: #FFCB05; /* Maize */
-    color: #00274C; /* Blue text */
-    border-left: 4px solid #F9F8F4; /* Match Main BG */
-    padding-left: 26px;
-  }
+  --status-success: #1F5E34;
+  --status-error: #8C1D24;
+  --status-pending: #535148;
+  --scrim-caption: rgba(27, 28, 25, 0.84);
 
+  /* === Typography & Geometry === */
+  --font-display: "Crimson Pro", Georgia, "Times New Roman", serif;
+  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /*----------------------------*/
-
-    #main{
-    position: absolute;
-    top: 0;
-    left: 250px;
-    right: 0;  /* right and bottom property is crucial */
-    bottom: 0;
-    overflow: auto;
-    min-width: 500px;
-    background-color: #FFFFFF; /* Main Background: Pure White */
-  }
-  #logo{
-    display: block;
-    position: absolute;
-    top:3px;
-    right:50px;
-    max-height: 60px;
-  }
-
-
-  #main div.content{
-    padding: 0 50px;
-    line-height: 1.7;
-    font-family: "Spectral", Georgia, "Times New Roman", serif;
-    font-weight: 400;
-    font-size: 20px;
-    color: #000000; /* Text: Black */
-  }
-
-  /* Nested layout overrides for 2-column sections */
-  #main .row-fluid div.content {
-      padding: 0; /* Align with parent container */
-      margin: 10px 0;
-  }
-  #main .row-fluid div.title {
-      margin-left: 0; /* Align with parent container */
-      margin-top: 0;
-      padding: 10px 0;
-      font-size: 1.8em !important; 
-  }
-
-  /* Change weight of bold text in the main content area */
-
-  #main div.title{
-    padding:20px 0px;
-    margin: 30px 0px 0px 50px;
-    border-bottom:0px solid #E8E8E8; /* Divider: Lighter Gray */
-    margin-bottom: 0px; /* Reduced from 10px */
-    font-size:2.5em;
-    font-weight: 400;
-    letter-spacing: 0.5px;
-    font-family: "Spectral", Georgia, "Times New Roman", serif;
-    color: #000000; /* Title: Pure Black */
-  }
-
-  #main > div.subtitle
-  {
-    padding: 10px 0;
-    margin: 0 50px;
-    margin-bottom: 5px;
-    font-size: 1.2em;
-    font-weight: 400;
-    letter-spacing: -1px;
-    font-family: "Spectral", Georgia, "Times New Roman", serif;
-  }
-  #main > div.title b,
-  #main > div.title strong,
-  #main a.title_link b,
-  #main a.title_link strong {
-    font-weight: 400;
-  }
-  #main div.linebreak{
-    padding: 2px;
-  }
-  #main a.title_link{
-    color: #000000; /* Link: Pure Black */
-    text-decoration: inherit; /* no underline */
-    outline: none;
-  }
-  #main div.content a {
-    color: #2878E0; /* Link: Pixel Sampled Blue */
-    text-decoration: none;
-  }
-  #main div.content a:visited {
-    color: #205caa; /* Visited Link */
-  }
-  #main div.content a:hover {
-    color: #000000; /* Hover: Black */
-    text-decoration: underline;
-  }
-  
-  /* Vertical Rhythm - Spacing */
-  /* Reduce top margin for the very first element to verify tight spacing */
-  #main > div.content > :first-child {
-      margin-top: 5px !important;
-  }
-
-  #main > div.content p,
-
-
-  #main > div.content ul,
-  #main > div.content ol {
-    margin: 20px 0;
-    margin-left: 0; /* Default to edge */
-    padding-left: 0;
-  }
-  /* Only indent bulleted or numbered lists */
-  #main > div.content ul { list-style-type: disc; margin-left: 1.5em; }
-  #main > div.content ol { list-style-type: none; margin-left: 0em; }
-  /* Specifically handle lists where you turned off bullets */
-  #main > div.content ul[style*="list-style-type: none"],
-  #main > div.content ol[style*="list-style-type: none"] {
-     margin-left: 0;
-  }
-
-  #main > div.content h1 {
-    margin-top: 10px;
-    margin-bottom: 5px;
-  }
-
-  /* Code Blocks */
-  pre, code {
-    border: 1px solid #d5d5e9;
-    background-color: #eef;
-    padding: 2px 5px;
-    border-radius: 3px;
-    font-size: 0.9em;
-    font-family: Consolas, "Courier New", monospace;
-  }
-  pre {
-    padding: 8px 12px;
-    overflow: auto;
-    display: block;
-  }
-  pre.terminal {
-    border: 1px solid #000;
-    background-color: #333;
-    color: #FFF;
-  }
-  pre.terminal code {
-    background-color: transparent;
-    color: #FFF;
-    border: none;
-  }
-  img.press{
-    height:20px;
-  }
-
-  div.publications > ol > li{
-    padding-bottom: 30px;
-  }
-  div.publications > ol > li > span.title{
-    font-weight: 400;
-    font-size:1.2em;
-    letter-spacing: -1px;
-  }
-  div.publications > ol > li > div.info{
-    padding-left:20px;
-    word-wrap:break-word;
-  }
-  div.publications > ol > li > div.info.italic{
-    font-style: normal;
-  }
-  div.publications div.imgblock{
-    float:left;
-    max-height:200px;
-    min-height: 150px;
-    max-width:250px;
-    padding: 0;
-    margin-right:20px;
-    text-align: center;
-  }
-  div.publications div.imgblock > img{
-    max-width:100%;
-    max-height:100%;
-  }
-
-/* Custom label color overrides */
-.label.label-danger {
-    background-color: #FFCB05; /* Michigan yellow */
-    color: #00274C; /* Michigan blue text for contrast */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-portrait: 12px;
 }
 
-/* Increase journal name label font size (publications page only) */
-#main .publications .label.label-info {
-    font-size: 14px;
-    padding: 4px 8px;
+/* === Base & Accessibility Focus === */
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body a {
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible,
+:focus-visible {
+  outline: 2px solid var(--focus-ring-main);
+  outline-offset: 2px;
+}
+
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+#sidebar :focus-visible {
+  outline: 2px solid var(--focus-ring-sidebar);
+  outline-offset: 2px;
+}
+
+div.content ul {
+  list-style: disc outside none;
+  margin-left: 1.5em;
+  padding-left: 0;
+}
+
+div.content ol {
+  list-style: none outside none;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+div.content li {
+  line-height: 1.68;
+}
+
+div.content div.float-right {
+  float: right;
+  color: var(--text-secondary);
+}
+
+/* === Sidebar & Portrait Gallery Mat === */
+
+#sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 256px;
+  height: 100vh;
+  overflow-y: auto;
+  background-color: var(--bg-sidebar);
+  background-image: linear-gradient(180deg, var(--bg-sidebar-top) 0%, var(--bg-sidebar) 280px);
+  border-right: 1px solid var(--border-sidebar);
+  box-sizing: border-box;
+  padding-bottom: 24px;
+  z-index: 20;
+}
+
+#sidebar > br {
+  display: none;
+}
+
+#sidebar > img.me {
+  display: block;
+  width: 176px;
+  height: 176px;
+  max-width: 176px;
+  max-height: 176px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 50% 25%;
+  box-sizing: border-box;
+  padding: 6px;
+  margin: 24px auto 16px auto;
+  border-radius: var(--radius-portrait);
+  background: linear-gradient(180deg, var(--frame-photo-top) 0%, var(--frame-photo-bottom) 100%);
+  border: 1px solid var(--frame-photo-rim);
+  box-shadow: 0 10px 24px var(--frame-photo-shadow);
+}
+
+#sidebar div.info {
+  color: var(--text-sidebar-primary);
+  text-align: center;
+  padding: 0 18px;
+}
+
+#sidebar div.info > .name {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: 0;
+  color: var(--text-sidebar-primary);
+  margin-bottom: 4px;
+}
+
+#sidebar div.info > .name_chinese {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-sidebar-primary);
+}
+
+#sidebar div.info > .email {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--text-sidebar-secondary);
+  margin: 2px 0;
+}
+
+#sidebar div.info > .secondary {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--text-sidebar-secondary);
+  margin-top: 2px;
+}
+
+#sidebar div.info .social-links {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-top: 7px;
+}
+
+#sidebar div.info .social-links a {
+  color: var(--text-sidebar-secondary);
+  text-decoration: none;
+}
+
+#sidebar div.info .social-links a:hover,
+#sidebar div.info .social-links a:focus {
+  color: var(--text-sidebar-primary);
+  text-decoration: underline;
+}
+
+#sidebar div.info .social-links .highlight-link {
+  color: var(--accent-sidebar);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+#sidebar div.info .social-links .highlight-link:hover,
+#sidebar div.info .social-links .highlight-link:focus {
+  color: #6B141A;
+  text-decoration: underline;
+}
+
+#sidebar div.info .social-links .link-divider {
+  color: var(--text-sidebar-muted);
+  margin: 0 5px;
+}
+
+#sidebar div.info > .link {
+  font-size: 13.5px;
+  font-weight: 400;
+}
+
+#sidebar div.info > .link > a {
+  color: var(--text-sidebar-secondary);
+  text-decoration: underline;
+}
+
+/* === Sidebar Navigation (Dark Glyphicon Sprite on Limestone Ground) === */
+
+#navigation {
+  padding-top: 0;
+  margin-top: 18px;
+  border-top: 1px solid var(--border-sidebar);
+}
+
+#navigation > a.nav_item {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--text-sidebar-primary);
+  text-decoration: none;
+  cursor: pointer;
+  padding: 11px 24px;
+  background: var(--nav-bg-default);
+  border-left: 4px solid transparent;
+  border-bottom: 1px solid rgba(30, 31, 27, 0.06);
+}
+
+#navigation > a.nav_item .icon-white {
+  background-image: url("glyphicons-halflings.png");
+  opacity: 0.82;
+}
+
+#navigation > a.nav_item:hover,
+#navigation > a.nav_item:focus {
+  background: var(--nav-bg-hover);
+  color: var(--nav-text-hover);
+  text-decoration: none;
+}
+
+#navigation > a.nav_item.active,
+#navigation > a.nav_item[aria-current="page"] {
+  background: var(--nav-bg-active);
+  color: var(--nav-text-active);
+  border-left-color: var(--accent-sidebar);
+  text-decoration: none;
+}
+
+#navigation > a.nav_item:hover .icon-white,
+#navigation > a.nav_item.active .icon-white,
+#navigation > a.nav_item[aria-current="page"] .icon-white {
+  opacity: 0.95;
+}
+
+#navigation > a.nav_item:focus-visible {
+  outline: 2px solid var(--focus-ring-sidebar);
+  outline-offset: -2px;
+  text-decoration: none;
+}
+
+/* === Main Content Sheet === */
+
+#main {
+  position: relative;
+  margin-left: 256px;
+  min-height: 100vh;
+  min-width: 0;
+  background-color: var(--bg-page);
+  padding-bottom: 56px;
+  box-sizing: border-box;
+}
+
+#logo {
+  display: block;
+  position: absolute;
+  top: 3px;
+  right: 50px;
+  max-height: 60px;
+}
+
+#main div.title {
+  padding: 0 0 10px 0;
+  margin: 34px 50px 0 50px;
+  border-bottom: 1px solid var(--border-rule);
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  max-width: 1120px;
+}
+
+#main > div.title b,
+#main > div.title strong,
+#main div.title b,
+#main div.title strong,
+#main a.title_link b,
+#main a.title_link strong {
+  font-weight: inherit;
+}
+
+#main div.title.title-subsection {
+  margin: 28px 50px 0 50px;
+  padding: 0 0 10px 0;
+  font-size: 1.65rem;
+  line-height: 1.24;
+}
+
+#main > div.subtitle {
+  padding: 8px 0;
+  margin: 6px 50px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--text-secondary);
+  max-width: 1120px;
+}
+
+#main div.linebreak {
+  padding: 2px;
+}
+
+#main a.title_link {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+#main a.title_link:hover {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+#main div.content,
+#main > div.content-grid {
+  padding: 16px 50px 0 50px;
+  max-width: 1220px;
+  box-sizing: border-box;
+  line-height: 1.68;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 17px;
+  color: var(--text-primary);
+}
+
+#main > div.content-grid {
+  padding-top: 8px;
+}
+
+/* Nested layout overrides for 2-column sections (e.g. outreach.html) */
+#main .row-fluid div.content {
+  padding: 0;
+  margin: 10px 0;
+  max-width: none;
+}
+
+#main .row-fluid div.title {
+  margin: 16px 0 8px 0;
+  padding: 0 0 8px 0;
+  font-size: 1.6rem !important;
+  line-height: 1.24;
+  max-width: none;
+}
+
+/* Seamless integration of white-ground scientific figures onto ivory vellum */
+img.hero-turbulence {
+  mix-blend-mode: multiply;
+}
+
+/* Prevent fixed-width member cards from overflowing narrow desktop/tablet columns */
+#main .row-fluid .span3 img,
+#main .row-fluid .span3 > div {
+  max-width: 100%;
+}
+
+/* Links inside Main Content */
+#main div.content a {
+  color: var(--link-default);
+  text-decoration: none;
+}
+
+#main div.content a:visited {
+  color: var(--link-visited);
+}
+
+#main div.content a:hover,
+#main div.content a:focus {
+  color: var(--link-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Vertical Rhythm & Lists (aligned with .agent/rules/workspacerule.md) */
+#main > div.content > :first-child {
+  margin-top: 4px !important;
+}
+
+#main > div.content p {
+  margin: 14px 0;
+}
+
+#main > div.content ul,
+#main > div.content ol {
+  margin: 16px 0;
+  padding-left: 0;
+  list-style-position: outside;
+}
+
+#main > div.content ul {
+  list-style-type: disc;
+  margin-left: 1.5em;
+}
+
+#main > div.content ol {
+  list-style-type: none;
+  margin-left: 0em;
+}
+
+#main > div.content ul[style*="list-style-type: none"],
+#main > div.content ol[style*="list-style-type: none"] {
+  margin-left: 0;
+}
+
+/* Section Headings inside Main Content */
+#main > div.content h1 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 24px 0 10px 0;
+}
+
+#main > div.content h1.alumni-heading {
+  font-size: 1.32rem;
+}
+
+#main > div.content h2 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-rule);
+  padding-bottom: 6px;
+  margin: 26px 0 12px 0;
+}
+
+#main > div.content h3 {
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: 0;
+  color: var(--link-default);
+  margin: 18px 0 6px 0;
+}
+
+#main > div.content h3.heading-iterative {
+  color: var(--accent-rpi);
+}
+
+/* Member & Editorial Helper Classes */
+.editors-pick {
+  color: var(--accent-rpi);
+  font-weight: 600;
+}
+
+.member-period {
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.alumni-next {
+  color: var(--text-secondary);
+}
+
+.iframe-frame {
+  margin-top: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+/* === Code Blocks === */
+
+pre, code {
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-subtle);
+  padding: 2px 5px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88em;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+pre {
+  padding: 10px 14px;
+  overflow: auto;
+  display: block;
+}
+
+pre.terminal {
+  border: 1px solid #3A3832;
+  background-color: #23221E;
+  color: #F6F4EC;
+}
+
+pre.terminal code {
+  background-color: transparent;
+  color: #F6F4EC;
+  border: none;
+}
+
+img.press {
+  height: 20px;
+}
+
+/* === Semantic Labels & Badges (WCAG AAA Calibrated) === */
+
+.label {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.35;
+  padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  text-shadow: none;
+  vertical-align: baseline;
+}
+
+.label.label-success {
+  background-color: var(--badge-success-bg);
+  color: var(--badge-text-inverse);
+}
+
+.label.label-info {
+  background-color: var(--badge-info-bg);
+  color: var(--badge-text-inverse);
+}
+
+.label.label-warning {
+  background-color: var(--badge-warning-bg);
+  color: var(--badge-warning-text);
+  border: 1px solid var(--badge-warning-border);
+}
+
+.label.label-danger {
+  background-color: var(--badge-danger-bg);
+  color: var(--badge-text-inverse);
+}
+
+.label.label-default {
+  background-color: var(--badge-default-bg);
+  color: var(--badge-text-inverse);
+}
+
+/* === Publications Cards & Thumbnails === */
+
+#main > div.publications > ol > li {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 3px rgba(27, 28, 25, 0.05);
+  margin-bottom: 14px;
+  padding: 18px 20px;
+}
+
+div.publications > ol > li > span.title {
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.06rem;
+  line-height: 1.42;
+  letter-spacing: 0;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+div.publications > ol > li > div.info {
+  padding-left: 0;
+  word-wrap: break-word;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  margin-bottom: 6px;
+}
+
+/* Override Bootstrap .text-success green and keep author names non-italic */
+div.publications > ol > li > div.info.text-success,
+div.publications > ol > li > div.info.italic {
+  color: var(--text-secondary);
+  font-style: normal;
+}
+
+div.publications > ol > li > div.stuff {
+  font-size: 0.94rem;
+  margin-top: 6px;
+}
+
+div.publications div.imgblock {
+  float: left;
+  box-sizing: border-box;
+  width: 220px;
+  height: 176px;
+  max-width: 220px;
+  max-height: 176px;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6px;
+  margin-right: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  text-align: center;
+}
+
+div.publications div.imgblock > img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+#main .publications .label.label-info,
+#main .publications .label.label-default {
+  font-size: 12.5px;
+  padding: 3px 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+  line-height: 1.35;
+}
+
+#main div.img {
+  padding: 20px;
+  text-align: center;
+}
+
+#main div.img > div.img_caption {
+  font-weight: 400;
+  font-size: 1.05em;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* === Carousel Captions (members.html & outreach.html) === */
+
+.carousel .carousel-caption {
+  background: var(--scrim-caption);
+  padding: 10px 16px;
+}
+
+.carousel .carousel-caption p,
+.carousel .carousel-caption h4 {
+  color: #FAF8F2;
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+/* === GitHub Embeddings & Advice Lists (.agent/rules/workspacerule.md) === */
+
+div.github_outside {
+  font-family: var(--font-sans);
+  font-weight: 450;
+  font-size: 1em;
+  line-height: 1.7;
+  margin-top: 15px;
+}
+
+.advice-list {
+  list-style-type: disc;
+  list-style-position: outside;
+}
+
+.advice-list li {
+  margin-bottom: 18px;
+  margin-left: 25px;
+}
+
+.advice-list summary {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: list-item;
+  list-style: disc outside;
+  color: #000000;
+}
+
+.advice-list summary:hover {
+  color: var(--link-default);
+}
+
+/* === Anonymous Feedback Form (feedback.html) === */
+
+#main > div.content .feedback-privacy {
+  max-width: 640px;
+  margin: 20px 0;
+  padding: 14px 18px;
+  background: var(--bg-surface-subtle);
+  border-left: 3px solid var(--accent-rpi);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.95em;
+  line-height: 1.62;
+  color: var(--text-primary);
+}
+
+#main > div.content form.feedback-form {
+  max-width: 640px;
+  margin: 20px 0;
+}
+
+#main > div.content form.feedback-form label {
+  display: block;
+  margin: 18px 0 6px 0;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+#main > div.content form.feedback-form textarea,
+#main > div.content form.feedback-form input[type="text"],
+#main > div.content form.feedback-form select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 8px 10px;
+  font-family: var(--font-sans);
+  font-size: 1em;
+  font-weight: 400;
+  line-height: 1.5;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+
+#main > div.content form.feedback-form :is(textarea, input[type="text"], select):is(:focus, :focus-visible) {
+  outline: 2px solid var(--focus-ring-main);
+  outline-offset: 2px;
+  border-color: var(--focus-ring-main);
+  box-shadow: none;
+}
+
+#main > div.content form.feedback-form select {
+  height: 40px;
+  padding: 6px 10px;
+}
+
+#main > div.content form.feedback-form textarea {
+  resize: vertical;
+}
+
+#main > div.content form.feedback-form .feedback-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+#main > div.content form.feedback-form button#fb-submit {
+  margin-top: 22px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--link-default);
+  border: 1px solid var(--link-default);
+  color: #FFFFFF;
+  text-shadow: none;
+  background-image: none;
+  box-shadow: none;
+}
+
+#main > div.content form.feedback-form button#fb-submit:hover:not([disabled]) {
+  background: var(--link-hover);
+  border-color: var(--link-hover);
+}
+
+#main > div.content form.feedback-form button#fb-submit:active:not([disabled]) {
+  background: var(--link-hover);
+  border-color: var(--link-hover);
+  box-shadow: inset 0 2px 4px rgba(15, 47, 66, 0.25);
+}
+
+#main > div.content form.feedback-form button#fb-submit[disabled] {
+  opacity: 0.65;
+  background: var(--link-default);
+  border-color: var(--link-default);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+#main > div.content form.feedback-form .feedback-status {
+  margin-top: 14px;
+  min-height: 1.5em;
+  font-weight: 500;
+}
+
+#main > div.content form.feedback-form .feedback-status.success { color: var(--status-success); }
+#main > div.content form.feedback-form .feedback-status.error { color: var(--status-error); }
+#main > div.content form.feedback-form .feedback-status.pending { color: var(--status-pending); }
+
+a.paper-feedback-link {
+  margin-left: 6px;
 }
 
 /* ============================================
    RESPONSIVE DESIGN - MOBILE & TABLET
    ============================================ */
 
-/* Tablets and smaller (< 768px) */
 @media (max-width: 768px) {
-  /* Sidebar: Stack on top instead of fixed left */
   #sidebar {
     position: relative;
     width: 100%;
     height: auto;
     left: 0;
-    padding-bottom: 20px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-sidebar);
+    padding-bottom: 18px;
   }
 
-  /* Sidebar profile image: Slightly smaller on mobile */
   #sidebar > img.me {
-    max-height: 150px;
-    max-width: 150px;
-    margin: 15px auto;
-    display: block;
+    width: 140px;
+    height: 140px;
+    max-width: 140px;
+    max-height: 140px;
+    margin: 18px auto 12px auto;
   }
 
-  /* Main content: Full width, no left offset */
+  #sidebar div.info > .name {
+    font-size: 21px;
+  }
+
   #main {
     position: relative;
+    margin-left: 0;
     left: 0;
     min-width: 0;
     width: 100%;
+    padding-bottom: 40px;
   }
 
-  /* Logo: Move to relative positioning, don't overlap */
   #logo {
     position: relative;
     max-height: 50px;
@@ -376,25 +928,49 @@
     display: block;
   }
 
-  /* Content: Reduce padding */
-  #main > div.content {
-    padding: 10px 20px;
-    font-size: 15px;
-    line-height: 1.7;
+  #main > div.content,
+  #main div.content {
+    padding: 12px 20px 0 20px;
+    font-size: 16px;
+    line-height: 1.66;
   }
 
-  #main > div.title {
-    margin: 0 20px;
-    padding: 15px 0;
-    font-size: 1.5em;
+  #main > div.content-grid {
+    padding: 4px 20px 0 20px;
+  }
+
+  #main .row-fluid div.content {
+    padding: 0;
+    margin: 10px 0;
+  }
+
+  #main > div.title,
+  #main div.title {
+    margin: 22px 20px 0 20px;
+    padding: 0 0 10px 0;
+    font-size: 1.75rem;
+  }
+
+  #main div.title.title-subsection {
+    margin: 22px 20px 0 20px;
+    font-size: 1.45rem;
+  }
+
+  #main .row-fluid div.title {
+    margin: 14px 0 8px 0;
+    font-size: 1.45rem !important;
   }
 
   #main > div.subtitle {
-    margin: 0 20px;
-    font-size: 1.1em;
+    margin: 6px 20px;
+    font-size: 1.08rem;
   }
 
-  /* Two-column layouts: Stack vertically - ALL span sizes */
+  #navigation > a.nav_item {
+    font-size: 16px;
+    padding: 12px 20px;
+  }
+
   .row-fluid .span1,
   .row-fluid .span2,
   .row-fluid .span3,
@@ -412,196 +988,97 @@
     float: none !important;
   }
 
-  /* Carousels: Full width */
   .carousel {
     width: 100% !important;
   }
 
-  /* Publications: Adjust image block */
   div.publications div.imgblock {
     float: none !important;
-    max-width: 100% !important;
     width: 100% !important;
-    margin: 0 0 15px 0 !important;
-    text-align: center;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 0 14px 0 !important;
+    box-sizing: border-box;
   }
 
-  div.publications div.imgblock img {
+  div.publications div.imgblock > img {
     max-width: 100%;
+    max-height: 240px;
     height: auto;
-  }
-
-  /* News/content lists: Better spacing */
-  div.content ol {
-    padding-left: 20px;
-  }
-
-  div.content li {
-    line-height: 1.7;
   }
 }
 
-/* Small phones (< 480px) */
 @media (max-width: 480px) {
-  /* Further reduce font sizes */
-  #main > div.content {
-    font-size: 14px;
-    line-height: 1.7;
-    padding: 10px 15px;
+  #sidebar > img.me {
+    width: 118px;
+    height: 118px;
+    max-width: 118px;
+    max-height: 118px;
+    padding: 5px;
+    margin: 14px auto 10px auto;
   }
 
-  #main > div.title {
-    font-size: 1.3em;
-    margin: 0 15px;
-  }
-
-  #main > div.subtitle {
-    font-size: 1em;
-    margin: 0 15px;
-  }
-
-  /* Sidebar info: Smaller text */
   #sidebar div.info > .name {
-    font-size: 16px;
+    font-size: 19px;
   }
 
   #sidebar div.info > .name_chinese {
     font-size: 16px;
   }
 
-  #sidebar div.info > .email {
-    font-size: 12px;
-  }
-
+  #sidebar div.info > .email,
+  #sidebar div.info > .secondary,
   #sidebar div.info > .link {
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
-  /* Navigation: Better touch targets */
   #navigation > a.nav_item {
-    padding: 15px 20px;
-    font-size: 14px;
+    padding: 12px 16px;
+    font-size: 15px;
   }
 
-  /* Logo: Smaller on very small screens */
+  #main > div.content,
+  #main div.content {
+    font-size: 15px;
+    line-height: 1.65;
+    padding: 10px 15px 0 15px;
+  }
+
+  #main > div.content-grid {
+    padding: 4px 15px 0 15px;
+  }
+
+  #main .row-fluid div.content {
+    padding: 0;
+  }
+
+  #main > div.title,
+  #main div.title {
+    font-size: 1.5rem;
+    margin: 18px 15px 0 15px;
+  }
+
+  #main div.title.title-subsection {
+    font-size: 1.32rem;
+    margin: 18px 15px 0 15px;
+  }
+
+  #main > div.subtitle {
+    font-size: 1rem;
+    margin: 4px 15px;
+  }
+
   #logo {
     max-height: 40px;
     margin: 10px auto;
   }
+}
 
-  /* Profile image: Even smaller on tiny screens */
-  #sidebar > img.me {
-    max-height: 120px;
-    max-width: 120px;
-    margin: 10px auto;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-
-  /* Content lists: Tighter spacing */
-  div.content li {
-    line-height: 1.7;
-  }
-}
-
-/* Increased font size for embedded content (GitHub READMEs) */
-div.github_outside {
-  font-family: "Spectral", Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  font-size: 1em;
-  line-height: 1.7;
-  margin-top: 15px;
-}
-
-/* Style for Advice list summaries in letter.html */
-.advice-list {
-  list-style-type: disc;
-}
-
-.advice-list li {
-  margin-bottom: 20px;
-  margin-left: 0px;
-}
-
-.advice-list summary {
-  font-family: "Spectral", Georgia, "Times New Roman", serif;
-  font-size: 1em;
-  font-weight: 500;
-  cursor: pointer;
-  display: list-item;
-  list-style: disc outside;
-  color: #000000; /* Summary: Pure Black */
-}
-
-.advice-list summary:hover {
-  color: #2878E0;
-}
-
-
-/* Anonymous feedback form (feedback.html) */
-#main > div.content .feedback-privacy {
-  max-width: 640px;
-  margin: 20px 0;
-  padding: 12px 16px;
-  background: #f5f7fa;
-  border-left: 3px solid #cfd8e3;
-  font-size: 0.95em;
-  line-height: 1.6;
-}
-
-#main > div.content form.feedback-form {
-  max-width: 640px;
-  margin: 20px 0;
-}
-
-#main > div.content form.feedback-form label {
-  display: block;
-  margin: 18px 0 6px 0;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-#main > div.content form.feedback-form textarea,
-#main > div.content form.feedback-form input[type="text"],
-#main > div.content form.feedback-form select {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  height: auto;
-  margin: 0;
-  padding: 8px 10px;
-  font-family: "Spectral", Georgia, "Times New Roman", serif;
-  font-size: 1em;
-  font-weight: 400;
-  line-height: 1.5;
-}
-
-#main > div.content form.feedback-form textarea {
-  resize: vertical;
-}
-
-/* Honeypot: off-screen rather than display:none, which some bots detect. */
-#main > div.content form.feedback-form .feedback-hp {
-  position: absolute;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-#main > div.content form.feedback-form button#fb-submit {
-  margin-top: 22px;
-}
-
-#main > div.content form.feedback-form .feedback-status {
-  margin-top: 14px;
-  min-height: 1.5em;
-  font-weight: 500;
-}
-
-#main > div.content form.feedback-form .feedback-status.success { color: #2e7d32; }
-#main > div.content form.feedback-form .feedback-status.error { color: #b3261e; }
-#main > div.content form.feedback-form .feedback-status.pending { color: #555555; }
-
-/* Per-paper feedback link added by projects.html */
-a.paper-feedback-link {
-  margin-left: 6px;
 }

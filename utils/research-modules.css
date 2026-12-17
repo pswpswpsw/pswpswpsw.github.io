@@ -1,2 +1,2 @@
-#main .research-modules a:focus-visible { outline: 2px solid #2878E0; outline-offset: 3px; }
-#main .research-modules .rm-details { margin-top: 0; margin-bottom: 0; list-style-type: circle; }
+#main .research-modules a:focus-visible { outline: 2px solid var(--focus-ring-main, #1A4964); outline-offset: 3px; }
+#main .research-modules .rm-details { margin-top: 0; margin-bottom: 0; list-style-type: circle; color: var(--text-secondary, #535148); }

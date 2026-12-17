@@ -13,7 +13,7 @@
   <!-- -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&amp;display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..700;1,400..600&amp;family=DM+Mono:ital,wght@0,400;0,500;1,400&amp;family=Outfit:wght@300..700&amp;display=swap" />
   <link rel="stylesheet" type="text/css" href="utils/cssReset.css" />
   <link rel="stylesheet" type="text/css" href="utils/css_layout.css" />
   <title>Shaowu Pan | Teaching</title>
@@ -81,7 +81,7 @@
       <a class="nav_item" href="./members.html#members">
         <i class="icon icon-user icon-white"></i> &nbsp; Members
       </a>
-      <a class="nav_item" href="./teaching.html#teaching">
+      <a class="nav_item active" aria-current="page" href="./teaching.html#teaching">
         <i class="icon icon-book icon-white"></i> &nbsp; Teaching
       </a>
       <a class="nav_item" href="./outreach.html#outreach">
@@ -146,7 +146,7 @@
     <div class="title">
       <a class="title_link" id="teaching" href="#teaching">Teaching</a>
     </div>
-    <div class="content" style="max-width: 2400px; margin: 0 auto;">
+    <div class="content">
 
       <!-- a block like linkedIn Featured block
         CSS 3: flex box, replacing float: https://www.w3schools.com/css/css3_flexbox.asp
@@ -176,12 +176,12 @@
 
     </div>
 
-    <div class="content" style="max-width: 2400px; margin: 0 auto; padding-top: 20px;">
-      <h2 style="border-bottom: 2px solid #ccc; padding-bottom: 5px; font-size: 1.5em; font-family: 'Spectral', Georgia, 'Times New Roman', serif;">Interactive Learning Tools</h2>
+    <div class="content">
+      <h2>Interactive Learning Tools</h2>
       <p>
         Below is an interactive Quasi-1D Nozzle Flow Simulator developed for the Aerodynamics course.
       </p>
-      <div style="margin-top:10px; border: 1px solid #ddd; border-radius: 5px; overflow: hidden;">
+      <div class="iframe-frame">
         <iframe src="https://quasi-1d-nozzle-simulator.streamlit.app/?embed=true" width="100%" height="900"
           frameborder="0" style="border:none;">
         </iframe>
@@ -189,9 +189,9 @@
     </div>
 
 
-    <div class="content" style="max-width: 2400px; margin: 0 auto;">
+    <div class="content">
 
-      <h2 style="border-bottom: 2px solid #ccc; padding-bottom: 5px; font-size: 1.5em; font-family: 'Spectral', Georgia, 'Times New Roman', serif;">Teaching Philosophy</h2>
+      <h2>Teaching Philosophy</h2>
       <p>
         My goal as an educator is to guide students toward a balanced development in three key roles:
         <strong>a scientist</strong> (able to reason logically), <strong>an engineer</strong> (able to implement
@@ -218,9 +218,9 @@
       <div class="linebreak"></div>
       <div class="linebreak"></div>
 
-      <h2 style="border-bottom: 2px solid #ccc; padding-bottom: 5px; font-size: 1.5em; font-family: 'Spectral', Georgia, 'Times New Roman', serif;">Course Highlights</h2>
+      <h2>Course Highlights</h2>
 
-      <h3 style="color: #004080; font-size: 1.2em; font-family: 'Spectral', Georgia, 'Times New Roman', serif; margin-top: 10px;">MANE 4070: Aerodynamics</h3>
+      <h3>MANE 4070: Aerodynamics</h3>
       <p>
         In teaching thin airfoil theory, I begin by laying out key assumptions, explaining their necessity and impact on
         derivations.
@@ -232,7 +232,7 @@
         aerodynamic algorithms, clarifying their assumptions and ideal use cases.
       </p>
       <div class="linebreak"></div>
-      <h3 style="color: #004080; font-size: 1.2em; font-family: 'Spectral', Georgia, 'Times New Roman', serif;">MANE 6961: Scientific Machine Learning</h3>
+      <h3>MANE 6961: Scientific Machine Learning</h3>
       <p>
         Each lecture begins with a rigorous mathematical definition of the core concept. I then walk through the
         derivation of corresponding algorithms,
@@ -244,7 +244,7 @@
         technical communication.
       </p>
       <div class="linebreak"></div>
-      <h3 style="color: #004080; font-size: 1.2em; font-family: 'Spectral', Georgia, 'Times New Roman', serif;">MANE 2110: Numerical Methods for Engineers (NuMPE)</h3>
+      <h3>MANE 2110: Numerical Methods for Engineers (NuMPE)</h3>
       <p>
         Given the standardized syllabus, I focus on boosting engagement and clarity. During programming segments, I
         conduct live Python coding demos
@@ -254,7 +254,7 @@
         and I address widespread misunderstandings explicitly in following lectures.
       </p>
       <div class="linebreak"></div>
-      <h3 style="color: #ff0000; font-size: 1.2em; font-family: 'Spectral', Georgia, 'Times New Roman', serif;">Iterative Improvement</h3>
+      <h3 class="heading-iterative">Iterative Improvement</h3>
       <p>
         With each course iteration (especially NuMPE), I refine delivery for better comprehension and engagement.
         I track where students struggle, clarify those areas, and experiment with balancing rigor and application to

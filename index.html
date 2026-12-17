@@ -13,7 +13,7 @@
   <!-- -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&amp;display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..700;1,400..600&amp;family=DM+Mono:ital,wght@0,400;0,500;1,400&amp;family=Outfit:wght@300..700&amp;display=swap" />
   <link rel="stylesheet" type="text/css" href="utils/cssReset.css" />
   <link rel="stylesheet" type="text/css" href="utils/css_layout.css" />
   <link rel="stylesheet" href="utils/research-modules.css" />
@@ -80,7 +80,7 @@
 
     </div>
     <div id="navigation">
-      <a class="nav_item" href="./index.html">
+      <a class="nav_item active" aria-current="page" href="./index.html">
         <i class="icon icon-home icon-white"></i> &nbsp; About
       </a>
       <a class="nav_item" href="./projects.html#publications">
@@ -150,48 +150,9 @@
         </div>
 
         <div class="span4">
-          <div id="scienceCarousel" class="carousel slide" data-ride="carousel" data-interval="5000"
-            style="margin: 0px;">
-            <ol class="carousel-indicators">
-              <li data-target="#scienceCarousel" data-slide-to="0" class="active"></li>
-              <li data-target="#scienceCarousel" data-slide-to="1"></li>
-              <li data-target="#scienceCarousel" data-slide-to="2"></li>
-              <li data-target="#scienceCarousel" data-slide-to="3"></li>
-              <li data-target="#scienceCarousel" data-slide-to="4"></li>
-            </ol>
-            <div class="carousel-inner">
-              <div class="active item">
-                <img src="resources/kmd_CHU_1.gif"
-                  style="width:100%; height:300px; object-fit:scale-down; display:block;"
-                  alt="Scientific visualization 1">
-              </div>
-              <div class="item">
-                <img src="resources/benchmark_005.png"
-                  style="width:100%; height:300px; object-fit:scale-down; display:block;"
-                  alt="Scientific visualization 2">
-              </div>
-              <div class="item">
-                <img src="resources/Picture11.gif"
-                  style="width:100%; height:300px; object-fit:scale-down; display:block;"
-                  alt="Scientific visualization 3">
-              </div>
-              <div class="item">
-                <img src="resources/120_phase.gif"
-                  style="width:100%; height:300px; object-fit:scale-down; display:block;"
-                  alt="Scientific visualization 4">
-              </div>
-              <div class="item">
-                <img src="resources/Picture3.png"
-                  style="width:100%; height:300px; object-fit:scale-down; display:block;"
-                  alt="Scientific visualization 5">
-              </div>
-            </div>
-            <a class="carousel-control left" href="#scienceCarousel" data-slide="prev"
-              aria-label="Previous slide">&lsaquo;</a>
-            <a class="carousel-control right" href="#scienceCarousel" data-slide="next"
-              aria-label="Next slide">&rsaquo;</a>
-          </div>
-
+          <img class="hero-turbulence" src="resources/benchmark_005.png"
+            style="width:100%; height:300px; object-fit:scale-down; display:block;"
+            alt="3D turbulence vortical structures visualization">
         </div>
       </div>
     </div>
@@ -459,7 +420,7 @@
         </li>
         <li>
           <span class="label label-success">03/2024</span>
-          Published a co-authored paper in <b>Physics of Plasmas</b> ([<span style="color: #e50b62">Editor's Pick</span>]), introducing data-free and geometry-parameterized PINNs to solve the Grad-Shafranov equation for rapid tokamak plasma equilibrium calculations without meshing [<a
+          Published a co-authored paper in <b>Physics of Plasmas</b> ([<span class="editors-pick">Editor's Pick</span>]), introducing data-free and geometry-parameterized PINNs to solve the Grad-Shafranov equation for rapid tokamak plasma equilibrium calculations without meshing [<a
             href="https://pubs.aip.org/aip/pop/article/31/3/032510/3278910/">Paper</a>]
         </li>
         <li>
@@ -592,17 +553,6 @@
       <img src="resources/sponsors/gev.png" style="height:50px;margin:5px 5px 5px 5px" alt="GE Vernova logo">
       <img src="resources/sponsors/nvidia-logo-horz.png" style="height:50px;margin:5px 5px 5px 5px" alt="NVIDIA logo">
     </div>
-
-
-
-    <!-- Carousel autoplay initialization -->
-    <script>
-      $(document).ready(function () {
-        $('#scienceCarousel').carousel({
-          interval: 5000
-        });
-      });
-    </script>
 
 </body>
 

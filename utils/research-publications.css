@@ -1,22 +1,50 @@
-#main .research-topic-browser nav {
+#main > div.content.research-topic-browser nav {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 18px;
-  row-gap: 4px;
-  font-size: 0.85em;
+  gap: 8px 10px;
+  font-size: 0.88em;
 }
-#main .research-topic-browser a[aria-current="page"] {
-  color: inherit;
-  font-weight: bold;
+#main > div.content.research-topic-browser nav a,
+#main > div.content.research-topic-browser nav a:visited {
+  padding: 5px 11px;
+  border-radius: var(--radius-sm, 4px);
+  background: var(--bg-surface-subtle, #F3F0E8);
+  color: var(--link-default, #1A4964);
+  border: 1px solid var(--border-subtle, #DCD6C8);
+  text-decoration: none;
+  font-weight: 500;
+}
+#main > div.content.research-topic-browser nav a:hover,
+#main > div.content.research-topic-browser nav a:focus {
+  background: var(--border-rule, #E4DFD3);
+  color: var(--link-hover, #0F2F42);
+  text-decoration: none;
+}
+#main > div.content.research-topic-browser nav a[aria-current="page"],
+#main > div.content.research-topic-browser nav a[aria-current="page"]:visited,
+#main > div.content.research-topic-browser nav a[aria-current="page"]:hover,
+#main > div.content.research-topic-browser nav a[aria-current="page"]:focus,
+#main > div.content.research-topic-browser nav a[aria-current="page"]:focus-visible {
+  background: var(--link-default, #1A4964);
+  color: #FFFFFF;
+  border-color: var(--link-default, #1A4964);
+  font-weight: 500;
+  text-decoration: none;
+}
+#main > div.content.research-topic-browser nav a[aria-current="page"]:focus-visible {
+  outline: 2px solid var(--focus-ring-main, #1A4964);
+  outline-offset: 2px;
 }
 #main .research-topic-browser p {
-  margin: 10px 0;
+  margin: 12px 0 6px 0;
 }
 #main .research-topic-browser #research-topic-summary {
-  font-weight: bold;
+  font-weight: 600;
+  color: var(--text-primary, #1B1C19);
 }
 #main .research-topic-browser #research-topic-description {
-  font-size: 0.9em;
+  font-size: 0.94em;
+  color: var(--text-secondary, #535148);
 }
 #main .research-topic-browser [hidden],
 #main .publications > ol > li[hidden] {
