@@ -351,7 +351,6 @@ div.content div.float-right {
   line-height: 1.22;
   letter-spacing: -0.015em;
   color: var(--text-primary);
-  max-width: 1120px;
 }
 
 #main > div.title ~ div.title {
@@ -388,7 +387,6 @@ div.content div.float-right {
   line-height: 1.4;
   letter-spacing: 0;
   color: var(--text-secondary);
-  max-width: 1120px;
 }
 
 #main div.linebreak {
@@ -408,7 +406,6 @@ div.content div.float-right {
 #main div.content,
 #main > div.content-grid {
   padding: 16px 50px 0 50px;
-  max-width: 1220px;
   box-sizing: border-box;
   line-height: 1.65;
   font-family: var(--font-sans);
