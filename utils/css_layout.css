@@ -135,6 +135,7 @@ div.content li {
 
 div.content div.float-right {
   float: right;
+  margin-left: 16px;
   color: var(--text-secondary);
 }
 
